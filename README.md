@@ -15,26 +15,22 @@ Pushing to `main` deploys automatically (see `.github/workflows/deploy.yml`).
 
 ## Where things live
 
+The site is a single page. The old addresses (`/services`, `/gallery`, `/contact`) still
+work and open that page at the matching section.
+
 | What | Where |
 | --- | --- |
-| Prices, contact details, album photos, foil colors | `src/content.js` |
-| Pages (Home, Gallery, Services, Contact) | `src/pages/` |
-| Header, footer and shared pieces | `src/components/` |
+| Page sections (Services, Contact, Foil and Fonts, About Us, Featured Works) | `src/pages/Home.js` |
+| Contact form | `src/components/ContactForm.js` |
+| Download links, photos and foil colors | `src/content.js` |
 | Colors, fonts and buttons | `src/styles/global.css` |
-| Photos used on the site | `public/images/` (`-sm` ≈ 800px, `-lg` ≈ 1600px) |
-| Work order form PDF | `public/gallery/OrderForm-Si2025.pdf` |
+| Photos (`-sm` about 800px, `-lg` about 1600px) and foil swatches | `public/images/` |
+| Work order form and emblems PDFs | `public/gallery/` |
 | Original logo files | `brand/` |
-
-### Adding a photo
-
-1. Save two JPEG copies in `public/images/`: `name-sm.jpg` (800px wide) and `name-lg.jpg`
-   (up to 1600px wide).
-2. Add an entry to `albums` in `src/content.js` with a title, short detail and a description
-   (`alt`) of what the photo shows.
 
 ### Updating the order form
 
 Replace `public/gallery/OrderForm-Si2025.pdf`. If the file name changes, update
-`orderFormUrl` in `src/content.js`.
+`orderForm.path` in `src/content.js`.
 
 The contact form sends messages through [Web3Forms](https://web3forms.com).

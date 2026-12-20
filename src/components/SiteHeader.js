@@ -6,8 +6,8 @@ import './SiteHeader.css';
 
 const links = [
   { to: '/', label: 'Home', end: true },
+  { to: '/services', label: 'Services' },
   { to: '/gallery', label: 'Gallery' },
-  { to: '/services', label: 'Services & Pricing' },
   { to: '/contact', label: 'Contact', cta: true },
 ];
 

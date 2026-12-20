@@ -1,212 +1,167 @@
-import { Link } from 'react-router-dom';
-import { ArrowRightIcon, DownloadIcon } from '../components/Icons';
-import { albums, orderFormUrl, pricing } from '../content';
+import { useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import ContactForm from '../components/ContactForm';
+import { DownloadIcon } from '../components/Icons';
+import {
+  aboutPhoto,
+  emblems,
+  featuredWorks,
+  foilColors,
+  heroPhoto,
+  matteColors,
+  orderForm,
+} from '../content';
 import './Home.css';
 
-const byId = Object.fromEntries(albums.map((a) => [a.id, a]));
-const featured = ['wedding', 'memorial', 'halloween', 'toddler'].map((id) => byId[id]);
+function Swatches({ colors }) {
+  return (
+    <ul className="swatches">
+      {colors.map((c) => (
+        <li key={c.name} className="swatch">
+          <img className="swatch__image" src={c.image} width="72" height="36" alt="" loading="lazy" />
+          <span className="swatch__name">{c.name}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
-const steps = [
-  {
-    title: 'Choose your words',
-    text: 'Names, dates, a title or a favorite saying. Write each line out on the order form, up to five lines per album.',
-  },
-  {
-    title: 'Pick the details',
-    text: 'Select a foil color, a classic or script type style, a size, and where each line goes: the front cover, the spine or the back cover. You can add an emblem too.',
-  },
-  {
-    title: 'Brooke imprints it',
-    text: 'Send or bring your album with the order form. Each line is carefully foil-imprinted, so the album is ready to fill and treasure.',
-  },
-];
+// The whole site is one page. The old addresses (/services, /gallery,
+// /contact) still work: they open this page at the matching section.
+function Home({ section }) {
+  // location.key changes on every click, so tapping the same menu link
+  // again still scrolls back to its section.
+  const { key } = useLocation();
 
-const highlights = [
-  { value: '20+', label: 'years of imprinting' },
-  { value: '8', label: 'foil colors, plus more on request' },
-  { value: '3', label: 'places to imprint: cover, spine and back' },
-];
-
-function Home() {
-  const hero = byId.family;
-  const accent = byId.wedding;
+  useEffect(() => {
+    const target = section && document.getElementById(section);
+    if (target) target.scrollIntoView();
+    else window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [section, key]);
 
   return (
     <>
-      <section className="home-hero">
-        <div className="container home-hero__grid">
-          <div className="home-hero__copy">
-            <span className="eyebrow">Album foil imprinting · Since 2003</span>
+      <section className="hero">
+        <div className="container hero__grid">
+          <div>
             <h1>
-              Your memories,{' '}
-              <span className="home-hero__accent foil-text">beautifully imprinted</span>
+              Welcome to Scrapbook Impressions
             </h1>
-            <p className="home-hero__lead">
-              Personalized names, dates and emblems pressed in foil on scrapbook albums: for weddings,
-              new babies, family trips and every memory you want to keep close.
-            </p>
+            <p className="hero__lead">Preserving Your Memories, One Page at a Time</p>
             <div className="btn-row">
-              <Link to="/gallery" className="btn btn--primary">
-                See the gallery <ArrowRightIcon />
-              </Link>
-              <Link to="/services" className="btn btn--outline">
-                Services &amp; pricing
+              <a href={orderForm.path} className="btn btn--primary" download>
+                <DownloadIcon /> Work Order Form
+              </a>
+              <Link to="/contact" className="btn btn--outline">
+                Contact
               </Link>
             </div>
           </div>
-
-          <div className="home-hero__photos">
-            <figure className="print home-hero__print home-hero__print--main">
-              <img
-                src={hero.sm}
-                srcSet={`${hero.sm} 800w, ${hero.lg} 1600w`}
-                sizes="(min-width: 60rem) 34rem, 90vw"
-                width={hero.width}
-                height={hero.height}
-                alt={hero.alt}
-                fetchPriority="high"
-              />
-            </figure>
-            <figure className="print home-hero__print home-hero__print--accent">
-              <img
-                src={accent.sm}
-                width={accent.width}
-                height={accent.height}
-                alt={accent.alt}
-              />
-            </figure>
-            <span className="home-hero__tape" aria-hidden="true" />
-          </div>
-        </div>
-      </section>
-
-      <section className="highlights" aria-label="At a glance">
-        <ul className="container highlights__list">
-          {highlights.map((item) => (
-            <li key={item.label}>
-              <span className="highlights__value">{item.value}</span>
-              <span className="highlights__label">{item.label}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="section">
-        <div className="container">
-          <div className="section-head">
-            <span className="eyebrow">How it works</span>
-            <h2>Three simple steps</h2>
-            <p>Every album is personalized one line at a time, exactly the way you want it.</p>
-          </div>
-          <ol className="steps">
-            {steps.map((step, i) => (
-              <li key={step.title} className="step">
-                <span className="step__number script" aria-hidden="true">{i + 1}</span>
-                <h3>{step.title}</h3>
-                <p>{step.text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section className="section section--deep">
-        <div className="container">
-          <div className="section-head">
-            <span className="eyebrow">Recent work</span>
-            <h2>Albums made to be kept</h2>
-            <p>A few of the albums Brooke has personalized for families over the years.</p>
-          </div>
-          <div className="featured-grid">
-            {featured.map((album, i) => (
-              <figure key={album.id} className={`print featured-card featured-card--${i + 1}`}>
-                <img
-                  src={album.sm}
-                  width={album.width}
-                  height={album.height}
-                  alt={album.alt}
-                  loading="lazy"
-                  style={{ objectPosition: album.focus }}
-                />
-                <figcaption>
-                  <strong>{album.title}</strong>
-                  {album.detail}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-          <div className="center-row">
-            <Link to="/gallery" className="btn btn--outline">
-              View the full gallery <ArrowRightIcon />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container about">
-          <figure className="print about__photo">
+          <figure className="photo hero__photo">
             <img
-              src={byId.collection.sm}
-              width={byId.collection.width}
-              height={byId.collection.height}
-              alt={byId.collection.alt}
-              loading="lazy"
+              src={heroPhoto.sm}
+              srcSet={`${heroPhoto.sm} 800w, ${heroPhoto.lg} 1600w`}
+              sizes="(min-width: 60rem) 32rem, 90vw"
+              width={heroPhoto.width}
+              height={heroPhoto.height}
+              alt={heroPhoto.alt}
+              fetchPriority="high"
             />
           </figure>
-          <div className="about__copy">
-            <span className="eyebrow">Meet the artist</span>
-            <h2>Hi, I'm Brooke</h2>
-            <p>
-              For over two decades I've helped families turn their scrapbook albums into keepsakes, with
-              names, dates and little details imprinted in foil so each one tells its own story.
-            </p>
-            <p>
-              Whether it's a baby's first year, a wedding, a graduation or a family vacation, I'd love to
-              help you make an album you'll be proud to pass down.
-            </p>
-            <p className="about__signature script">Brooke Wollesen</p>
-          </div>
         </div>
       </section>
 
-      <section className="section section--deep">
+      <section id="services" className="section" aria-labelledby="services-title">
         <div className="container">
-          <div className="section-head">
-            <span className="eyebrow">Pricing</span>
-            <h2>Simple, per-line pricing</h2>
-            <p>You only pay for what you imprint.</p>
-          </div>
-          <ul className="price-strip">
-            {pricing.map((item) => (
-              <li key={item.label}>
-                <span className="price-strip__price">${item.price}</span>
-                <span className="price-strip__label">{item.label}</span>
+          <h2 id="services-title" className="section-title">Services</h2>
+          <ul className="downloads">
+            {[orderForm, emblems].map((doc, i) => (
+              <li key={doc.name} className={`download${i === 0 ? ' download--main' : ''}`}>
+                <h3>{doc.name}</h3>
+                <p>{doc.description}</p>
+                <a
+                  href={doc.path}
+                  download
+                  className={`btn ${i === 0 ? 'btn--primary' : 'btn--outline'}`}
+                >
+                  <DownloadIcon /> Download PDF
+                </a>
               </li>
             ))}
           </ul>
-          <div className="center-row">
-            <Link to="/services" className="btn btn--outline">
-              See all the options <ArrowRightIcon />
-            </Link>
+        </div>
+      </section>
+
+      <section id="contact" className="section section--deep" aria-labelledby="contact-title">
+        <div className="container contact">
+          <div className="contact__intro">
+            <h2 id="contact-title">Ready to Start Your Project?</h2>
+            <p>Contact us today to discuss your custom scrapbook design.</p>
+          </div>
+          <ContactForm />
+        </div>
+      </section>
+
+      <section id="gallery" className="section" aria-labelledby="gallery-title">
+        <div className="container">
+          <div className="section-head">
+            <h2 id="gallery-title">Foil and Fonts</h2>
+            <p>
+              Explore our collection of foil designs and fonts to add a unique touch to your scrapbook
+              pages.
+            </p>
+          </div>
+          <div className="foil-groups">
+            <div className="foil-group">
+              <h3>Foil</h3>
+              <Swatches colors={foilColors} />
+            </div>
+            <div className="foil-group">
+              <h3>Matte Finish</h3>
+              <Swatches colors={matteColors} />
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="cta-band">
-        <div className="container cta-band__inner">
-          <div>
-            <h2>Ready to personalize an album?</h2>
-            <p>Download the order form, or send Brooke a note with any questions.</p>
+      <section id="about" className="section section--deep" aria-labelledby="about-title">
+        <div className="container">
+          <div className="about">
+            <figure className="photo about__photo">
+              <img
+                src={aboutPhoto.sm}
+                width={aboutPhoto.width}
+                height={aboutPhoto.height}
+                alt={aboutPhoto.alt}
+                loading="lazy"
+              />
+            </figure>
+            <div>
+              <h2 id="about-title">About Us</h2>
+              <p className="about__intro">Crafting Memories Since 2003</p>
+              <p>
+                Hi, I'm Brooke Wollesen, a passionate scrapbook artist dedicated to helping you preserve
+                life's precious moments. For over two decades, I've been transforming cherished photos
+                and memories into beautiful, handcrafted scrapbooks that tell your unique story.
+              </p>
+            </div>
           </div>
-          <div className="btn-row">
-            <a href={orderFormUrl} className="btn btn--light" target="_blank" rel="noreferrer">
-              <DownloadIcon /> Order form (PDF)
-            </a>
-            <Link to="/contact" className="btn btn--ghost-light">
-              Ask a question
-            </Link>
-          </div>
+
+          <h2 className="section-title featured-title">Featured Works</h2>
+          <ul className="featured">
+            {featuredWorks.map((photo) => (
+              <li key={photo.id} className="featured__item">
+                <img
+                  src={photo.sm}
+                  width={photo.width}
+                  height={photo.height}
+                  alt={photo.alt}
+                  loading="lazy"
+                  style={{ objectPosition: photo.focus }}
+                />
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
     </>

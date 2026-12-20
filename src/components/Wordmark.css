@@ -4,10 +4,10 @@
   align-items: center;
   line-height: 1;
   text-decoration: none;
-  color: var(--sage-deep);
+  color: var(--green-dark);
 }
 
-.wordmark:hover { color: var(--sage-deep); }
+.wordmark:hover { color: var(--green-dark); }
 
 .wordmark__script {
   font-family: var(--font-script);
@@ -28,5 +28,5 @@
 }
 
 .wordmark--light,
-.wordmark--light:hover { color: var(--peach); }
+.wordmark--light:hover { color: #f4c287; }
 .wordmark--light .wordmark__caps { color: #fff; }

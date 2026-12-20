@@ -4,7 +4,6 @@ function NotFound() {
   return (
     <header className="page-hero page-hero--tall">
       <div className="container">
-        <span className="eyebrow">Page not found</span>
         <h1>This page seems to be missing</h1>
         <p>It may have moved. Try one of these instead.</p>
         <div className="btn-row btn-row--center">
