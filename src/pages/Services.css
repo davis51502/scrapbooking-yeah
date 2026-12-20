@@ -6,7 +6,11 @@
   padding: 0;
   display: grid;
   gap: 1.25rem;
-  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+}
+
+/* One column on phones, three across otherwise (never a lonely third card). */
+@media (min-width: 44rem) {
+  .price-cards { grid-template-columns: repeat(3, 1fr); }
 }
 
 .price-card {
