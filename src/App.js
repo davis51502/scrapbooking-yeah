@@ -1,19 +1,24 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import ScrollToTop from './components/ScrollToTop';
 import SiteFooter from './components/SiteFooter';
 import SiteHeader from './components/SiteHeader';
+import Contact from './pages/Contact';
+import Gallery from './pages/Gallery';
 import Home from './pages/Home';
 import NotFound from './pages/NotFound';
+import Services from './pages/Services';
 
 function App() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <SiteHeader />
       <main id="main" tabIndex={-1}>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/services" element={<Home section="services" />} />
-          <Route path="/gallery" element={<Home section="gallery" />} />
-          <Route path="/contact" element={<Home section="contact" />} />
+          <Route path="/services" element={<Services />} />
+          <Route path="/gallery" element={<Gallery />} />
+          <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

@@ -15,12 +15,9 @@ Pushing to `main` deploys automatically (see `.github/workflows/deploy.yml`).
 
 ## Where things live
 
-The site is a single page. The old addresses (`/services`, `/gallery`, `/contact`) still
-work and open that page at the matching section.
-
 | What | Where |
 | --- | --- |
-| Page sections (Services, Contact, Foil and Fonts, About Us, Featured Works) | `src/pages/Home.js` |
+| Pages (Home, Services, Gallery, Contact) | `src/pages/` |
 | Contact form | `src/components/ContactForm.js` |
 | Download links, photos and foil colors | `src/content.js` |
 | Colors, fonts and buttons | `src/styles/global.css` |

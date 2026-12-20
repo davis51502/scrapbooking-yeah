@@ -52,7 +52,7 @@ function ContactForm() {
     return (
       <div className="form-card form-success" role="status">
         <span className="form-success__icon"><CheckIcon /></span>
-        <h3>Success!</h3>
+        <h1>Success!</h1>
         <p>Message sent successfully!</p>
         <button type="button" className="btn btn--outline" onClick={() => setStatus('idle')}>
           Send another message
@@ -70,7 +70,7 @@ function ContactForm() {
       onInvalidCapture={onFieldInvalid}
       aria-labelledby="form-title"
     >
-      <h3 id="form-title">Contact Form</h3>
+      <h1 id="form-title">Contact Form</h1>
 
       <div className="field">
         <label htmlFor="name">Full Name</label>

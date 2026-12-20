@@ -29,93 +29,7 @@
 
 .hero__photo { max-width: 32rem; width: 100%; margin-inline: auto; }
 
-/* ---------- Services: downloads ---------- */
-
-.downloads {
-  list-style: none;
-  margin: 0 auto;
-  padding: 0;
-  max-width: 48rem;
-  display: grid;
-  gap: 1rem;
-}
-
-@media (min-width: 40rem) {
-  .downloads { grid-template-columns: 1fr 1fr; }
-}
-
-.download {
-  padding: 1.75rem 1.5rem;
-  text-align: center;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-}
-
-.download--main { border-color: var(--green); border-width: 2px; }
-
-.download h3 { margin-bottom: 0.2em; }
-.download p { color: var(--ink-soft); margin-bottom: 1.25rem; }
-
-/* ---------- Contact ---------- */
-
-.contact {
-  display: grid;
-  gap: 2rem;
-  align-items: start;
-}
-
-@media (min-width: 52rem) {
-  .contact { grid-template-columns: 1fr 1.4fr; gap: 3.5rem; }
-}
-
-.contact__intro p { color: var(--ink-soft); font-size: 1.1rem; }
-
-/* ---------- Foil and Fonts ---------- */
-
-.foil-groups {
-  display: grid;
-  gap: 1rem;
-  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
-}
-
-.foil-group {
-  padding: 1.5rem;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-}
-
-.foil-group h3 { margin-bottom: 1rem; font-size: 1.3rem; text-align: center; }
-
-.swatches {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 1rem;
-  grid-template-columns: repeat(4, 1fr);
-}
-
-@media (max-width: 24rem) {
-  .swatches { grid-template-columns: repeat(2, 1fr); }
-}
-
-.swatch {
-  display: grid;
-  justify-items: center;
-  gap: 0.4rem;
-  text-align: center;
-  font-size: 0.95rem;
-}
-
-.swatch__image {
-  width: 72px;
-  height: 36px;
-  border: 1px solid var(--line);
-}
-
-/* ---------- About + Featured Works ---------- */
+/* ---------- About Us ---------- */
 
 .about {
   display: grid;
@@ -138,7 +52,7 @@
 
 .about p:not(.about__intro) { color: var(--ink-soft); }
 
-.featured-title { margin-top: clamp(3.5rem, 8vw, 5rem); }
+/* ---------- Featured Works ---------- */
 
 .featured {
   list-style: none;
@@ -164,3 +78,8 @@
   aspect-ratio: 4 / 5;
   object-fit: cover;
 }
+
+/* ---------- Ready to start ---------- */
+
+.cta { text-align: center; }
+.cta p { color: var(--ink-soft); font-size: 1.1rem; margin-bottom: 1.5rem; }

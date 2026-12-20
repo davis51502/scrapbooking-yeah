@@ -153,6 +153,17 @@ a:hover { color: var(--ink); }
   border: 1px solid var(--line);
 }
 
+/* ---------- Page heading on inner pages ---------- */
+
+.page-header {
+  padding-block: clamp(2.75rem, 6vw, 4rem) 0;
+  text-align: center;
+}
+
+.page-header h1 { margin-bottom: 0.3em; }
+.page-header p { max-width: 36rem; margin-inline: auto; color: var(--ink-soft); font-size: 1.1rem; }
+.page-header + .section { padding-top: clamp(2rem, 4vw, 3rem); }
+
 /* ---------- Not-found page ---------- */
 
 .page-hero {

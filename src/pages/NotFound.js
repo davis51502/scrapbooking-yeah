@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 
 function NotFound() {
   return (
-    <header className="page-hero page-hero--tall">
+    <header className="page-hero">
       <div className="container">
         <h1>This page seems to be missing</h1>
         <p>It may have moved. Try one of these instead.</p>
