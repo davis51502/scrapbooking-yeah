@@ -9,6 +9,7 @@
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--radius);
+  box-shadow: var(--print-shadow);
 }
 
 .foil-group h2 { margin-bottom: 1.25rem; font-size: 1.5rem; text-align: center; }
@@ -38,4 +39,7 @@
   width: 72px;
   height: 36px;
   border: 1px solid var(--line);
+  border-radius: 2px;
+  /* Little chips of foil: a slight shadow so they sit on the card. */
+  box-shadow: 0 1px 2px rgb(60 45 20 / 0.18);
 }

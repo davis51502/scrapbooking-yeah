@@ -7,8 +7,8 @@ function NotFound() {
         <h1>This page seems to be missing</h1>
         <p>It may have moved. Try one of these instead.</p>
         <div className="btn-row btn-row--center">
-          <Link to="/" className="btn btn--primary">Go to the home page</Link>
-          <Link to="/gallery" className="btn btn--outline">See the gallery</Link>
+          <Link to="/" viewTransition className="btn btn--primary">Go to the home page</Link>
+          <Link to="/gallery" viewTransition className="btn btn--outline">See the gallery</Link>
         </div>
       </div>
     </header>

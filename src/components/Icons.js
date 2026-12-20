@@ -18,7 +18,7 @@ export const MenuIcon = () => (
 );
 
 export const DownloadIcon = () => (
-  <svg {...base}><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>
+  <svg {...base} className="icon-download"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>
 );
 
 export const CheckIcon = () => (

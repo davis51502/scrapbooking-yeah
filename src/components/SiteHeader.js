@@ -70,34 +70,37 @@ function SiteHeader() {
 
   return (
     <header className="site-header" ref={headerRef}>
-      <a className="skip-link" href="#main">Skip to content</a>
-      <div className="header-inner container" ref={innerRef}>
-        <Wordmark />
-        <nav className="site-nav" aria-label="Primary">
-          <button
-            className="menu-button"
-            type="button"
-            popoverTarget="site-menu"
-            aria-controls="site-menu"
-          >
-            <MenuIcon />
-            <span>Menu</span>
-          </button>
-          <ul id="site-menu" className="site-menu" ref={menuRef}>
-            {links.map((link) => (
-              <li key={link.to}>
-                <NavLink
-                  to={link.to}
-                  end={link.end}
-                  className={link.cta ? 'nav-link nav-link--cta' : 'nav-link'}
-                  onClick={closeMenu}
-                >
-                  {link.label}
-                </NavLink>
-              </li>
-            ))}
-          </ul>
-        </nav>
+      <div className="site-header__bar">
+        <a className="skip-link" href="#main">Skip to content</a>
+        <div className="header-inner container" ref={innerRef}>
+          <Wordmark />
+          <nav className="site-nav" aria-label="Primary">
+            <button
+              className="menu-button"
+              type="button"
+              popoverTarget="site-menu"
+              aria-controls="site-menu"
+            >
+              <MenuIcon />
+              <span>Menu</span>
+            </button>
+            <ul id="site-menu" className="site-menu" ref={menuRef}>
+              {links.map((link) => (
+                <li key={link.to}>
+                  <NavLink
+                    to={link.to}
+                    end={link.end}
+                    viewTransition
+                    className={link.cta ? 'nav-link nav-link--cta' : 'nav-link'}
+                    onClick={closeMenu}
+                  >
+                    {link.label}
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
       </div>
     </header>
   );

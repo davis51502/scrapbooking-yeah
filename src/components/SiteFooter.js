@@ -14,7 +14,7 @@ function SiteFooter() {
         <ul className="footer-links">
           <li><a href={orderForm.path} download>{orderForm.name} (PDF)</a></li>
           <li><a href={emblems.path} download>{emblems.name} (PDF)</a></li>
-          <li><Link to="/contact">Contact</Link></li>
+          <li><Link to="/contact" viewTransition>Contact</Link></li>
         </ul>
       </div>
       <div className="container footer-base">

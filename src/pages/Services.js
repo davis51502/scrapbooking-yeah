@@ -25,6 +25,7 @@ function Services() {
                 >
                   <DownloadIcon /> Download PDF
                 </a>
+                <span className="download__meta">{doc.size}</span>
               </li>
             ))}
           </ul>

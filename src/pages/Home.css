@@ -71,6 +71,7 @@
   padding: 0.4rem;
   background: #fff;
   border: 1px solid var(--line);
+  box-shadow: var(--print-shadow);
 }
 
 .featured__item img {

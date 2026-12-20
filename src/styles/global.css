@@ -7,6 +7,7 @@
   --ink: #2a2a2a;
   --ink-soft: #555;
   --line: #ddd6c8;
+  --line-strong: #bdb4a3;
 
   --green: #4e7a4a;
   --green-dark: #3d6139;
@@ -20,6 +21,16 @@
   --container: 64rem;
   --gutter: clamp(1.25rem, 4vw, 2rem);
   --section: clamp(3.5rem, 8vw, 5.5rem);
+
+  /* A faint paper grain, so the page reads as paper rather than a flat screen. */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .18 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+
+  /* A print resting on paper: a tight contact shadow plus a soft, low one. */
+  --print-shadow: 0 1px 2px rgb(60 45 20 / 0.08), 0 10px 22px -14px rgb(60 45 20 / 0.35);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: light;
+  accent-color: var(--green);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -35,7 +46,7 @@ html {
 
 body {
   margin: 0;
-  background: var(--paper);
+  background: var(--grain), var(--paper);
   color: var(--ink);
   font-family: var(--font-body);
   font-size: 1.0625rem;
@@ -68,12 +79,21 @@ h3 { font-size: 1.5rem; }
 
 p { margin: 0 0 1em; text-wrap: pretty; }
 
-a { color: var(--green-dark); text-underline-offset: 0.18em; }
-a:hover { color: var(--ink); }
+a {
+  color: var(--green-dark);
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+  transition: color 150ms ease, text-decoration-color 150ms ease, text-decoration-thickness 150ms ease;
+}
+a:hover { color: var(--ink); text-decoration-thickness: 2px; }
 
+::selection { background: var(--green-wash); color: var(--ink); }
+
+/* Green to match the site (the old purple ring was a browser-template look).
+   #3d6139 on the paper colour is about 6.6:1, well over the 3:1 a focus ring needs. */
 :focus-visible {
-  outline: 3px solid #6a63b0;
-  outline-offset: 2px;
+  outline: 2px solid var(--green-dark);
+  outline-offset: 3px;
 }
 
 /* ---------- Layout helpers ---------- */
@@ -84,7 +104,7 @@ a:hover { color: var(--ink); }
 }
 
 .section { padding-block: var(--section); }
-.section--deep { background: var(--paper-deep); }
+.section--deep { background: var(--grain), var(--paper-deep); }
 
 .section-head {
   max-width: 38rem;
@@ -128,18 +148,56 @@ a:hover { color: var(--ink); }
   font: 500 1rem/1.2 var(--font-body);
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    border-color 150ms ease,
+    box-shadow 180ms ease,
+    scale 120ms var(--ease-out);
 }
 
 .btn svg { width: 1.1em; height: 1.1em; flex-shrink: 0; }
 
-.btn--primary { background: var(--green); color: #fff; }
-.btn--primary:hover { background: var(--green-dark); color: #fff; }
+/* Primary: a thin light edge on top and a small shadow underneath, like a
+   pressed card button. Hover lifts the shadow a little; press sinks it. */
+.btn--primary {
+  background: var(--green);
+  color: #fff;
+  border-color: var(--green-dark);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16), 0 1px 2px rgb(30 45 25 / 0.25);
+}
+.btn--primary:hover {
+  background: var(--green-dark);
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 4px 12px -4px rgb(30 45 25 / 0.45);
+}
+.btn--primary:active {
+  box-shadow: inset 0 2px 3px rgb(0 0 0 / 0.22);
+}
 
-.btn--outline { background: #fff; color: var(--ink); border-color: #bdb4a3; }
-.btn--outline:hover { border-color: var(--ink); color: var(--ink); }
+.btn--outline {
+  background: #fff;
+  color: var(--ink);
+  border-color: var(--line-strong);
+  box-shadow: 0 1px 2px rgb(60 45 20 / 0.08);
+}
+.btn--outline:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+  box-shadow: 0 4px 12px -6px rgb(60 45 20 / 0.35);
+}
+.btn--outline:active { background: var(--paper-deep); box-shadow: none; }
 
-.btn:disabled { opacity: 0.6; cursor: progress; }
+@media (prefers-reduced-motion: no-preference) {
+  .btn:active { scale: 0.97; }
+
+  /* The download arrow dips, as if dropping the file into your hands. */
+  .btn .icon-download { transition: translate 200ms var(--ease-out); }
+  .btn:hover .icon-download { translate: 0 2px; }
+}
+
+.btn:disabled { opacity: 0.6; cursor: progress; scale: 1; }
 
 .btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 .btn-row--center { justify-content: center; }
@@ -151,6 +209,44 @@ a:hover { color: var(--ink); }
   padding: 0.5rem;
   background: #fff;
   border: 1px solid var(--line);
+  box-shadow: var(--print-shadow);
+}
+
+/* ---------- Moving between pages ----------
+   Pages cross-fade (View Transitions API, through React Router's
+   viewTransition links). The header has its own name, so it stays put while
+   the page under it changes. Browsers without support just switch pages. */
+
+.site-header { view-transition-name: site-header; }
+
+::view-transition-old(root) { animation: 140ms ease-out both page-fade-out; }
+::view-transition-new(root) { animation: 260ms var(--ease-out) 60ms both page-fade-in; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* With motion allowed, the new page also rises a few pixels. */
+  ::view-transition-new(root) { animation-name: page-rise-in; }
+}
+
+@keyframes page-fade-out { to { opacity: 0; } }
+@keyframes page-fade-in { from { opacity: 0; } }
+@keyframes page-rise-in { from { opacity: 0; translate: 0 10px; } }
+
+/* ---------- Photos settle in as you scroll ----------
+   Scroll-driven, no JavaScript. Only where supported and motion is welcome;
+   everywhere else they are simply there. */
+
+@keyframes settle-in {
+  from { opacity: 0; translate: 0 1.25rem; }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: settle-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
 }
 
 /* ---------- Page heading on inner pages ---------- */

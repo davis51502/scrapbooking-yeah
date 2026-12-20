@@ -15,7 +15,7 @@ function Home() {
               <a href={orderForm.path} className="btn btn--primary" download>
                 <DownloadIcon /> Work Order Form
               </a>
-              <Link to="/contact" className="btn btn--outline">
+              <Link to="/contact" viewTransition className="btn btn--outline">
                 Contact
               </Link>
             </div>
@@ -36,7 +36,7 @@ function Home() {
 
       <section className="section" aria-labelledby="about-title">
         <div className="container about">
-          <figure className="photo about__photo">
+          <figure className="photo about__photo reveal">
             <img
               src={aboutPhoto.sm}
               width={aboutPhoto.width}
@@ -62,7 +62,7 @@ function Home() {
           <h2 id="featured-title" className="section-title">Featured Works</h2>
           <ul className="featured">
             {featuredWorks.map((photo) => (
-              <li key={photo.id} className="featured__item">
+              <li key={photo.id} className="featured__item reveal">
                 <img
                   src={photo.sm}
                   width={photo.width}
@@ -81,7 +81,7 @@ function Home() {
         <div className="container">
           <h2 id="cta-title">Ready to Start Your Project?</h2>
           <p>Contact us today to discuss your custom scrapbook design.</p>
-          <Link to="/contact" className="btn btn--primary">Get Started</Link>
+          <Link to="/contact" viewTransition className="btn btn--primary">Get Started</Link>
         </div>
       </section>
     </>

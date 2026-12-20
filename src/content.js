@@ -4,12 +4,14 @@ export const orderForm = {
   name: 'Work Order Form',
   description: 'Download our work order form',
   path: '/gallery/OrderForm-Si2025.pdf',
+  size: 'PDF · 3.7 MB',
 };
 
 export const emblems = {
   name: 'Emblems',
   description: 'Browse our collection of emblems',
   path: '/gallery/Emblems_2009.pdf',
+  size: 'PDF · 443 KB',
 };
 
 // Each photo has a small (~800px) and large (~1600px) version in /public/images.

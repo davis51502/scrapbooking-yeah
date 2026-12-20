@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { createBrowserRouter, Outlet, RouterProvider } from 'react-router-dom';
 import ScrollToTop from './components/ScrollToTop';
 import SiteFooter from './components/SiteFooter';
 import SiteHeader from './components/SiteHeader';
@@ -8,23 +8,36 @@ import Home from './pages/Home';
 import NotFound from './pages/NotFound';
 import Services from './pages/Services';
 
-function App() {
+function Layout() {
   return (
-    <BrowserRouter>
+    <>
       <ScrollToTop />
       <SiteHeader />
       <main id="main" tabIndex={-1}>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/services" element={<Services />} />
-          <Route path="/gallery" element={<Gallery />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        <Outlet />
       </main>
       <SiteFooter />
-    </BrowserRouter>
+    </>
   );
+}
+
+// A data router lets links use the browser's View Transitions API, so
+// pages cross-fade instead of swapping instantly.
+const router = createBrowserRouter([
+  {
+    element: <Layout />,
+    children: [
+      { path: '/', element: <Home /> },
+      { path: '/services', element: <Services /> },
+      { path: '/gallery', element: <Gallery /> },
+      { path: '/contact', element: <Contact /> },
+      { path: '*', element: <NotFound /> },
+    ],
+  },
+]);
+
+function App() {
+  return <RouterProvider router={router} />;
 }
 
 export default App;
