@@ -1,0 +1,32 @@
+.wordmark {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+  text-decoration: none;
+  color: var(--sage-deep);
+}
+
+.wordmark:hover { color: var(--sage-deep); }
+
+.wordmark__script {
+  font-family: var(--font-script);
+  font-size: 2.05rem;
+  line-height: 0.9;
+  padding-inline: 0.15em;
+}
+
+.wordmark__caps {
+  margin-top: 0.15rem;
+  padding-left: 0.42em; /* balances the trailing letter-spacing */
+  font-family: var(--font-body);
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.wordmark--light,
+.wordmark--light:hover { color: var(--peach); }
+.wordmark--light .wordmark__caps { color: #fff; }

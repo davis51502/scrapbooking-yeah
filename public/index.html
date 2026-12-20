@@ -2,29 +2,47 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" /> <!-- Change for website favicon -->
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
+    <title>Scrapbook Impressions · Personalized Album Foil Imprinting</title>
     <meta
       name="description"
-      content="Web site created using create-react-app"
+      content="Personalized foil imprinting on scrapbook albums by Brooke Wollesen in Danville, California. Names, dates and emblems in eight foil colors, since 2003."
     />
-    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" /> <!-- Change app icon ios on home screen-->
-    <script src="https://kit.fontawesome.com/42382e2c48.js" crossorigin="anonymous"></script>
+    <meta name="theme-color" content="#fbf8f2" />
+    <link rel="canonical" href="https://scrapbookimpressions.org/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Scrapbook Impressions" />
+    <meta property="og:title" content="Scrapbook Impressions · Personalized Album Foil Imprinting" />
+    <meta property="og:description" content="Names, dates and emblems imprinted in foil on scrapbook albums, since 2003." />
+    <meta property="og:image" content="https://scrapbookimpressions.org/images/family-memories-album-lg.jpg" />
+    <meta property="og:url" content="https://scrapbookimpressions.org/" />
+
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-    <title>Scrapbook Impressions</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&family=Pinyon+Script&display=swap"
+    />
+
+    <script>
+      // GitHub Pages serves 404.html for deep links (e.g. /gallery). That page
+      // stores the path and sends visitors here; restore it before React starts.
+      (function () {
+        var redirect = sessionStorage.getItem('redirect');
+        if (redirect) {
+          sessionStorage.removeItem('redirect');
+          history.replaceState(null, '', redirect);
+        }
+      })();
+    </script>
   </head>
   <body>
-      <script>
-    (function(){
-      var redirect = sessionStorage.getItem('redirect');
-      if (redirect) {
-        sessionStorage.removeItem('redirect');
-        history.replaceState(null, null, redirect);
-      }
-    })();
-  </script>
+    <noscript>Please turn on JavaScript to view the Scrapbook Impressions website.</noscript>
     <div id="root"></div>
-    <!--This is where React mounts the app, so don't modify it-->
   </body>
 </html>
