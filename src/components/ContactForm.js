@@ -50,7 +50,7 @@ function ContactForm() {
 
   if (status === 'sent') {
     return (
-      <div className="form-card form-success" role="status">
+      <div className="form-card stitched form-success" role="status">
         <span className="form-success__icon"><CheckIcon /></span>
         <h1>Success!</h1>
         <p>Message sent successfully!</p>
@@ -63,7 +63,7 @@ function ContactForm() {
 
   return (
     <form
-      className="form-card contact-form"
+      className="form-card stitched contact-form"
       onSubmit={onSubmit}
       onBlur={onFieldBlur}
       onInput={onFieldInput}

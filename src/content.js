@@ -24,6 +24,7 @@ const img = (name) => ({
 export const featuredWorks = [
   {
     id: 'wedding',
+    caption: 'Candice & Jaime, 2012',
     alt: 'White wedding album with an embroidered swirl and "Candice & Jaime, August 25th, 2012" imprinted in foil',
     width: 800,
     height: 1072,
@@ -32,6 +33,7 @@ export const featuredWorks = [
   },
   {
     id: 'memorial',
+    caption: 'In memory of Jaime',
     alt: 'Black album reading "In Memory of… Jaime B. Mateo" in gold foil with a decorative flourish and dates',
     width: 800,
     height: 1004,
@@ -40,6 +42,7 @@ export const featuredWorks = [
   },
   {
     id: 'halloween',
+    caption: 'Halloween',
     alt: 'Orange album with the quote "If the broom fits ride it." imprinted in purple foil',
     width: 800,
     height: 1056,
@@ -48,6 +51,7 @@ export const featuredWorks = [
   },
   {
     id: 'toddler',
+    caption: 'Haley’s toddler years',
     alt: 'Pale pink album with "Haley Rae Wollesen, Toddler 2006–2008" on the spine and a ladybug emblem on the cover',
     width: 800,
     height: 1067,

@@ -2,7 +2,7 @@
    with a Futura-style sans. Green comes from the logo. */
 :root {
   --paper: #fbf9f4;
-  --paper-deep: #f2eee5;
+  --paper-deep: #ede4d3; /* light kraft cardstock */
   --card: #ffffff;
   --ink: #2a2a2a;
   --ink-soft: #555;
@@ -104,7 +104,12 @@ a:hover { color: var(--ink); text-decoration-thickness: 2px; }
 }
 
 .section { padding-block: var(--section); }
-.section--deep { background: var(--grain), var(--paper-deep); }
+.section--deep {
+  background: var(--grain), var(--paper-deep);
+  /* Torn along the top and bottom, like a sheet of cardstock torn by hand
+     and laid on the page. */
+  clip-path: polygon(0.0% 1px, 2.27% 8px, 4.55% 3px, 6.82% 4px, 9.09% 4px, 11.36% 6px, 13.64% 1px, 15.91% 2px, 18.18% 5px, 20.45% 4px, 22.73% 1px, 25.0% 5px, 27.27% 6px, 29.55% 2px, 31.82% 8px, 34.09% 6px, 36.36% 7px, 38.64% 5px, 40.91% 1px, 43.18% 0px, 45.45% 5px, 47.73% 7px, 50.0% 5px, 52.27% 4px, 54.55% 6px, 56.82% 8px, 59.09% 1px, 61.36% 8px, 63.64% 5px, 65.91% 6px, 68.18% 8px, 70.45% 0px, 72.73% 1px, 75.0% 5px, 77.27% 4px, 79.55% 7px, 81.82% 0px, 84.09% 1px, 86.36% 2px, 88.64% 1px, 90.91% 4px, 93.18% 3px, 95.45% 7px, 97.73% 8px, 100.0% 0px, 100.0% calc(100% - 8px), 97.73% calc(100% - 8px), 95.45% calc(100% - 3px), 93.18% calc(100% - 0px), 90.91% calc(100% - 4px), 88.64% calc(100% - 7px), 86.36% calc(100% - 1px), 84.09% calc(100% - 0px), 81.82% calc(100% - 7px), 79.55% calc(100% - 6px), 77.27% calc(100% - 8px), 75.0% calc(100% - 1px), 72.73% calc(100% - 1px), 70.45% calc(100% - 7px), 68.18% calc(100% - 5px), 65.91% calc(100% - 6px), 63.64% calc(100% - 1px), 61.36% calc(100% - 5px), 59.09% calc(100% - 0px), 56.82% calc(100% - 0px), 54.55% calc(100% - 1px), 52.27% calc(100% - 0px), 50.0% calc(100% - 6px), 47.73% calc(100% - 4px), 45.45% calc(100% - 2px), 43.18% calc(100% - 5px), 40.91% calc(100% - 3px), 38.64% calc(100% - 5px), 36.36% calc(100% - 0px), 34.09% calc(100% - 3px), 31.82% calc(100% - 2px), 29.55% calc(100% - 2px), 27.27% calc(100% - 2px), 25.0% calc(100% - 3px), 22.73% calc(100% - 1px), 20.45% calc(100% - 0px), 18.18% calc(100% - 2px), 15.91% calc(100% - 8px), 13.64% calc(100% - 4px), 11.36% calc(100% - 6px), 9.09% calc(100% - 6px), 6.82% calc(100% - 5px), 4.55% calc(100% - 3px), 2.27% calc(100% - 4px), 0.0% calc(100% - 8px));
+}
 
 .section-head {
   max-width: 38rem;
@@ -210,6 +215,51 @@ a:hover { color: var(--ink); text-decoration-thickness: 2px; }
   background: #fff;
   border: 1px solid var(--line);
   box-shadow: var(--print-shadow);
+}
+
+/* ---------- Photo corners ----------
+   Like the little black paper corners that hold a print in an album.
+   One pseudo-element, four triangles drawn as gradients. */
+
+.mounted { position: relative; }
+
+.mounted::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  pointer-events: none;
+  --c: rgb(38 36 33 / 0.9);
+  --s: 1.6rem;
+  background:
+    linear-gradient(135deg, var(--c) 50%, transparent 50%) top left / var(--s) var(--s),
+    linear-gradient(225deg, var(--c) 50%, transparent 50%) top right / var(--s) var(--s),
+    linear-gradient(45deg, var(--c) 50%, transparent 50%) bottom left / var(--s) var(--s),
+    linear-gradient(315deg, var(--c) 50%, transparent 50%) bottom right / var(--s) var(--s);
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.25));
+}
+
+/* Prints are never glued on perfectly straight. */
+.tilt-left { rotate: -1.2deg; }
+.tilt-right { rotate: 0.9deg; }
+
+/* ---------- Stitching ----------
+   A dashed line just inside the edge, like a sewn border on a page. */
+
+.stitched {
+  outline: 1.5px dashed rgb(78 122 74 / 0.45);
+  outline-offset: -0.6rem;
+}
+
+/* ---------- Pen underline under headings ---------- */
+
+.scribble::after {
+  content: '';
+  display: block;
+  width: 7.5rem;
+  height: 0.7rem;
+  margin: 0.35rem auto 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12'%3E%3Cpath d='M2 8c18-5 34-6 52-3s36 4 64-4' fill='none' stroke='%234e7a4a' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 /* ---------- Moving between pages ----------

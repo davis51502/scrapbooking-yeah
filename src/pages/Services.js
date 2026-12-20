@@ -7,7 +7,7 @@ function Services() {
     <>
       <header className="page-header">
         <div className="container">
-          <h1>Services</h1>
+          <h1 className="scribble">Services</h1>
         </div>
       </header>
 
@@ -15,7 +15,7 @@ function Services() {
         <div className="container">
           <ul className="downloads">
             {[orderForm, emblems].map((doc, i) => (
-              <li key={doc.name} className={`download${i === 0 ? ' download--main' : ''}`}>
+              <li key={doc.name} className={`download stitched${i === 0 ? ' download--main' : ''}`}>
                 <h2>{doc.name}</h2>
                 <p>{doc.description}</p>
                 <a

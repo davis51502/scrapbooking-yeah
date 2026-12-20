@@ -20,7 +20,7 @@ function Home() {
               </Link>
             </div>
           </div>
-          <figure className="photo hero__photo">
+          <figure className="photo hero__photo mounted tilt-right">
             <img
               src={heroPhoto.sm}
               srcSet={`${heroPhoto.sm} 800w, ${heroPhoto.lg} 1600w`}
@@ -36,7 +36,7 @@ function Home() {
 
       <section className="section" aria-labelledby="about-title">
         <div className="container about">
-          <figure className="photo about__photo reveal">
+          <figure className="photo about__photo mounted tilt-left reveal">
             <img
               src={aboutPhoto.sm}
               width={aboutPhoto.width}
@@ -53,16 +53,20 @@ function Home() {
               life's precious moments. For over two decades, I've been transforming cherished photos and
               memories into beautiful, handcrafted scrapbooks that tell your unique story.
             </p>
+            <p className="signature" aria-hidden="true">Brooke</p>
           </div>
         </div>
       </section>
 
       <section className="section section--deep" aria-labelledby="featured-title">
         <div className="container">
-          <h2 id="featured-title" className="section-title">Featured Works</h2>
+          <h2 id="featured-title" className="section-title scribble">Featured Works</h2>
           <ul className="featured">
-            {featuredWorks.map((photo) => (
-              <li key={photo.id} className="featured__item reveal">
+            {featuredWorks.map((photo, i) => (
+              <li
+                key={photo.id}
+                className={`featured__item mounted reveal ${i % 2 ? 'tilt-right' : 'tilt-left'}`}
+              >
                 <img
                   src={photo.sm}
                   width={photo.width}
@@ -71,6 +75,7 @@ function Home() {
                   loading="lazy"
                   style={{ objectPosition: photo.focus }}
                 />
+                <p className="featured__caption">{photo.caption}</p>
               </li>
             ))}
           </ul>

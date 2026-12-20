@@ -50,7 +50,16 @@
   color: var(--green-dark);
 }
 
-.about p:not(.about__intro) { color: var(--ink-soft); }
+.about p:not(.about__intro, .signature) { color: var(--ink-soft); }
+
+/* Her name, signed. Decorative (the paragraph above already says who she is). */
+.signature {
+  margin: -0.25rem 0 0;
+  font-family: var(--font-script);
+  font-size: 2.6rem;
+  line-height: 1;
+  color: var(--green-dark);
+}
 
 /* ---------- Featured Works ---------- */
 
@@ -68,7 +77,8 @@
 }
 
 .featured__item {
-  padding: 0.4rem;
+  margin: 0;
+  padding: 0.5rem 0.5rem 0.2rem;
   background: #fff;
   border: 1px solid var(--line);
   box-shadow: var(--print-shadow);
@@ -79,6 +89,23 @@
   aspect-ratio: 4 / 5;
   object-fit: cover;
 }
+
+/* Written on the white border under each print, the way people label
+   photos in an album. */
+.featured__caption {
+  margin: 0.35rem 0 0;
+  font-family: var(--font-script);
+  font-size: clamp(1.05rem, 0.75rem + 1.1vw, 1.35rem);
+  line-height: 1.35;
+  text-align: center;
+  color: var(--ink);
+  /* Keep the writing clear of the photo corners. */
+  padding-inline: clamp(0.5rem, 1.5vw, 1.1rem);
+  text-wrap: balance;
+}
+
+.featured { gap: 1.75rem 1.25rem; }
+.featured__item.mounted::after { --s: 1.25rem; }
 
 /* ---------- Ready to start ---------- */
 

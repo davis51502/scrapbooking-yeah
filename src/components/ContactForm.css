@@ -36,14 +36,24 @@
 
 .field ::placeholder { color: #8a8478; }
 
-.field textarea { resize: vertical; min-height: 8rem; }
+.field textarea {
+  resize: vertical;
+  min-height: 10rem;
+  /* Ruled like notebook paper; the lines scroll with the writing. */
+  line-height: 1.75rem;
+  background-image: linear-gradient(transparent calc(1.75rem - 1px), #d3dee8 calc(1.75rem - 1px));
+  background-size: 100% 1.75rem;
+  background-origin: content-box;
+  background-clip: content-box;
+  background-attachment: local;
+}
 
 .field input:focus,
 .field textarea:focus {
   outline: none;
   border-color: var(--green);
   box-shadow: 0 0 0 3px rgb(78 122 74 / 0.2);
-  background: #fff;
+  background-color: #fff;
 }
 
 .field__error {
@@ -58,7 +68,7 @@
 .field input:user-invalid,
 .field textarea:user-invalid {
   border-color: #b3261e;
-  background: #fdf1f0;
+  background-color: #fdf1f0;
 }
 
 .field input:user-invalid + .field__error,

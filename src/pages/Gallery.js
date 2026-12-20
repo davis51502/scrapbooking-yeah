@@ -19,7 +19,7 @@ function Gallery() {
     <>
       <header className="page-header">
         <div className="container">
-          <h1>Foil and Fonts</h1>
+          <h1 className="scribble">Foil and Fonts</h1>
           <p>
             Explore our collection of foil designs and fonts to add a unique touch to your scrapbook
             pages.
@@ -29,11 +29,11 @@ function Gallery() {
 
       <section className="section">
         <div className="container foil-groups">
-          <div className="foil-group">
+          <div className="foil-group stitched">
             <h2>Foil</h2>
             <Swatches colors={foilColors} />
           </div>
-          <div className="foil-group">
+          <div className="foil-group stitched">
             <h2>Matte Finish</h2>
             <Swatches colors={matteColors} />
           </div>
